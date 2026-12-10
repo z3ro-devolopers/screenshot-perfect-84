@@ -1,23 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { ArrowLeft, ArrowRight, Circle, Smartphone } from 'lucide-react';
+import { useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { Phone } from '@/components/monster/screens';
+import { screens } from '@/components/monster/data';
+export const Route = createFileRoute('/')({
+ head:()=>({meta:[{title:'Placar Monster — Liga Catso'},{name:'description',content:'O placar da Liga Catso: ranking, álbum de sabores e registros de cada lata Monster.'},{property:'og:title',content:'Placar Monster — Liga Catso'},{property:'og:description',content:'Cada lata conta. Acompanhe a disputa e o álbum de sabores da Liga Catso.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
+ component:Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+function Index(){const board=useRef<HTMLDivElement>(null);return <div className="studio"><header className="studio-header"><div className="studio-brand"><div className="brand-mark">PM</div><div><h1>PLACAR MONSTER</h1><p>A liga é do grupo. O placar é de todos.</p></div></div><div className="studio-meta"><span><Circle size={6} fill="currentColor"/> LIGA CATSO</span><span><Smartphone size={13}/> MOBILE / 390 × 844</span><span className="outline-label">EDIÇÃO 01 — DEZ 2026</span></div></header><section className="board-title"><h2>A disputa, em seis telas.<span>Uma lata de cada vez.</span></h2><div className="board-arrows"><span>01 — 06</span><Button variant="ghost" size="icon" aria-label="Telas anteriores" onClick={()=>board.current?.scrollBy({left:-418,behavior:'smooth'})}><ArrowLeft/></Button><Button variant="ghost" size="icon" aria-label="Próximas telas" onClick={()=>board.current?.scrollBy({left:418,behavior:'smooth'})}><ArrowRight/></Button></div></section><div ref={board} className="board">{screens.map((screen,i)=><section className="screen-column" key={screen}><header className="screen-caption"><div><b>{String(i).padStart(2,'0')}</b><h3>{screen}</h3></div><span>{i===0?'O PRIMEIRO GOLE':i===1?'A CLASSIFICAÇÃO':i===2?'SEU ÁLBUM':i===3?'OS REGISTROS':i===4?'A COLEÇÃO':'VERSÃO NOTURNA'}</span></header><Phone initial={screen} dark={i===5} id={`screen-${i}`}/></section>)}</div><footer className="studio-footer"><span>Catso. Desde a primeira lata.</span><span>PROTÓTIPO INTERATIVO · DADOS DE EXEMPLO</span></footer></div>;}

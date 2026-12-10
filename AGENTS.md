@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the interactive mobile design showcase on the index route and share its phone screens in `src/components/monster`; this keeps the six requested views comparable without adding a real authentication service.
+- Keep flavor colors in global semantic tokens and media in asset pointers; product-specific colors must not leak into neutral navigation.
+- The login screen is a presentation-only demo, not authentication; never use the five-digit phone hint as a production credential.
